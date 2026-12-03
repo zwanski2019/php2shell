@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "note": "The rule definitions are compiled into the scanner; this file lists their identifiers.",
+  "rules": [
+    "PHP-DYN-001",
+    "PHP-CMD-001",
+    "PHP-FILE-001",
+    "PHP-OBJ-001",
+    "PHP-FILE-002",
+    "PHP-INPUT-001",
+    "PHP-OBF-001",
+    "PHP-FLOW-001"
+  ]
+}

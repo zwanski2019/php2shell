@@ -1,0 +1,21 @@
+services:
+  php2shell-lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:8088:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - isolated
+    restart: unless-stopped
+
+networks:
+  isolated:
+    internal: true
