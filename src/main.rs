@@ -86,7 +86,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
             })
         }
         Commands::Lab { action } => {
-            let compose_file = PathBuf::from("lab/docker-compose.yml");
+            let compose_file = lab_compose_file()?;
             let compose_action = match action {
                 LabAction::Up => ["up", "--build", "-d"],
                 LabAction::Down => ["down", "--remove-orphans", ""],
@@ -108,5 +108,27 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 Ok(ExitCode::FAILURE)
             }
         }
+    }
+}
+
+fn lab_compose_file() -> Result<PathBuf> {
+    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("lab/docker-compose.yml");
+    if !path.is_file() {
+        anyhow::bail!("lab Compose file is missing: {}", path.display());
+    }
+    Ok(path)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::lab_compose_file;
+
+    #[test]
+    fn lab_compose_file_is_absolute_and_exists() {
+        let path = lab_compose_file().expect("lab Compose file should exist");
+
+        assert!(path.is_absolute());
+        assert!(path.ends_with("lab/docker-compose.yml"));
+        assert!(path.is_file());
     }
 }
