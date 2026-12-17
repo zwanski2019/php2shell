@@ -77,3 +77,19 @@ This is a rule-based source scanner, not a full PHP parser or interprocedural ta
 ## License
 
 MIT
+
+## Intended use and safety boundaries
+
+php2shell is intended for defensive source review, secure-coding education, and isolated training. The scanner uses heuristic rules and same-file correlation; it is not a PHP parser, a proof of exploitability, or a substitute for a full static-analysis and manual-review process. The lab simulator exposes only its documented fixed operations and is not an execution environment for arbitrary commands.
+
+Scan only source trees you own or are authorized to review. Treat reports as potentially sensitive because file paths and code excerpts may reveal implementation details. Redact them before sharing and avoid committing customer source or generated reports.
+
+## Contributing
+
+Please include a minimal PHP fixture, expected finding and severity, actual output, and a regression test. For lab changes, document the security boundary being preserved and test both accepted and rejected operations. Run the formatting, test, lint, and smoke-test commands listed above before opening a pull request.
+
+## Project discovery
+
+**Suggested GitHub topics:** php, static-analysis, secure-coding, application-security, rust, docker, security-training
+
+For issues, include a minimal reproduction, expected versus actual behavior, relevant version information, and sanitized evidence. Please read the license before reuse or redistribution.
